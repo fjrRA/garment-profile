@@ -109,11 +109,7 @@ export default function AboutSection() {
                 Konsultasi via WhatsApp
               </Button>
 
-              <Button
-                href="#layanan"
-                variant="primary"
-                className="bg-slate-900 hover:bg-slate-800 "
-              >
+              <Button href="#layanan" variant="outline">
                 Lihat Layanan
               </Button>
             </div>

@@ -1,7 +1,7 @@
 type ButtonProps = {
   children: React.ReactNode;
   href?: string;
-  variant?: "primary" | "secondary" | "whatsapp";
+  variant?: "primary" | "secondary" | "whatsapp" | "dark" | "outline";
   className?: string;
 };
 
@@ -19,6 +19,9 @@ export default function Button({
     secondary:
       "border border-white/30 bg-white/10 text-white hover:bg-white/20",
     whatsapp: "bg-green-600 text-white hover:bg-green-700",
+    dark: "bg-slate-950 text-white hover:bg-slate-800",
+    outline:
+      "border border-slate-300 bg-white text-slate-900 hover:bg-slate-50",
   };
 
   const buttonClass = `${baseClass} ${variants[variant]} ${className}`;
