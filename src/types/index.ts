@@ -1,6 +1,10 @@
+// src/types/index.ts
 export type Service = {
   title: string;
   description: string;
+  image: string;
+  imageAlt: string;
+  imagePosition?: string;
 };
 
 export type PortfolioItem = {

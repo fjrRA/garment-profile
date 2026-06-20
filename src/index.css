@@ -1,10 +1,17 @@
-@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
+/* src/index.css */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@500;600;700;800;900&display=swap');
+/* <-- Tambah wght 900 */
 @import "tailwindcss";
 
+@theme {
+  /* Mengatur font bawaan Tailwind (font-sans) menjadi Inter */
+  --font-sans: "Inter", system-ui, sans-serif;
+
+  /* Membuat utilitas font baru: font-heading untuk Montserrat */
+  --font-heading: "Montserrat", system-ui, sans-serif;
+}
+
 :root {
-  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
-  color: #111827;
-  background-color: #ffffff;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -19,18 +26,30 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Base styling untuk seluruh website sesuai tema B2B Profesional */
 body {
   margin: 0;
   min-width: 320px;
-  background-color: #ffffff;
+  background-color: #f8fafc;
+  /* bg-slate-50: Warna dasar abu-abu sangat muda/kertas bersih */
+  color: #fff;
+  /* text-slate-700: Warna teks abu-abu gelap agar nyaman dibaca */
+}
+
+/* Mengatur agar semua Tag Heading otomatis pakai font Montserrat & warna tegas */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  /* text-slate-900: Biru/abu-abu sangat gelap untuk judul */
 }
 
 button,
 a {
   font-family: inherit;
-}
-
-a {
   color: inherit;
   text-decoration: none;
 }

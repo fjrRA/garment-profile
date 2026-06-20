@@ -1,3 +1,4 @@
+// src/data/company.ts
 export const company = {
   name: "Nama Konveksi",
   tagline: "Jasa Konveksi Seragam, Kaos Custom, Jersey, dan Apparel",

@@ -1,91 +1,102 @@
+// src/components/sections/WhyChooseUsSection.tsx
 import Container from "@/components/ui/Container";
-import Button from "@/components/ui/Button";
+// import Button from "@/components/ui/Button";
 import { whyChooseUs } from "@/data/whyChooseUs";
 import { company } from "@/data/company";
-import {
-  BadgeCheck,
-  CheckCircle2,
-  ClipboardList,
-  MessageCircle,
-  Palette,
-  ShieldCheck,
-} from "lucide-react";
-
-const icons = [
-  ClipboardList,
-  Palette,
-  MessageCircle,
-  BadgeCheck,
-  ShieldCheck,
-  CheckCircle2,
-];
+import { ArrowRight, Settings, CheckCircle } from "lucide-react";
 
 export default function WhyChooseUsSection() {
   const whatsappUrl = `https://wa.me/${company.whatsapp}`;
 
   return (
-    <section className="bg-white py-16 md:py-24">
+    <section className="border-t border-slate-200 bg-white py-20 lg:py-32">
       <Container>
-        <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start lg:gap-16">
-          <div className="lg:sticky lg:top-28">
-            <p className="text-sm font-semibold uppercase tracking-wide text-orange-500">
-              Kenapa Memilih Kami?
-            </p>
+        <div className="grid gap-16 lg:grid-cols-12 lg:items-start lg:gap-12">
 
-            <h2 className="mt-3 text-3xl font-bold tracking-tight text-slate-900 md:text-5xl">
-              Produksi Lebih Mudah, Hasil Lebih Terarah
+          {/* --- KOLOM KIRI: Plakat Identitas & CTA --- */}
+          <div className="lg:col-span-5 lg:sticky lg:top-32">
+            <div className="mb-6 flex items-center gap-3 text-amber-600">
+              <Settings size={20} className="animate-[spin_4s_linear_infinite]" />
+              <p className="font-mono text-sm font-bold uppercase tracking-widest">
+                Nilai Operasional
+              </p>
+            </div>
+
+            <h2 className="font-heading text-4xl font-black leading-tight tracking-tight text-slate-900 md:text-5xl lg:leading-[1.1]">
+              Produksi <span className="text-amber-500">Presisi,</span> <br />
+              Hasil Sesuai <br /> Ekspektasi.
             </h2>
 
-            <p className="mt-5 text-base leading-7 text-slate-600 md:text-lg">
-              Kami membantu customer dari tahap konsultasi kebutuhan, pemilihan
-              bahan, penyesuaian desain, hingga proses produksi agar hasil akhir
-              lebih sesuai dengan kebutuhan.
+            <p className="mt-6 text-base leading-relaxed text-slate-600 md:text-lg">
+              Kami menghilangkan kebingungan dalam vendor produksi. Dari pemilihan bahan teknis hingga *quality control* akhir, setiap langkah terstruktur dengan jelas.
             </p>
 
-            <div className="mt-8 rounded-3xl bg-slate-950 p-6 text-white md:p-8">
-              <h3 className="text-xl font-bold">
-                Masih bingung menentukan bahan atau model?
+            {/* Kotak CTA Bergaya Industrial */}
+            <div className="mt-10 border-l-4 border-slate-900 bg-slate-50 p-6 md:p-8">
+              <h3 className="font-heading text-lg font-bold text-slate-900">
+                Punya spesifikasi khusus?
               </h3>
-
-              <p className="mt-3 text-sm leading-6 text-slate-300">
-                Konsultasikan dulu kebutuhan produksi Anda. Kami bisa membantu
-                memberi arahan awal sebelum masuk ke proses pemesanan.
+              <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                Diskusikan *tech-pack* atau kebutuhan proyek Anda secara langsung dengan tim produksi kami.
               </p>
 
-              <Button
+              <a
                 href={whatsappUrl}
-                variant="whatsapp"
-                className="mt-6 w-full sm:w-auto"
+                className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-sm bg-slate-300 px-6 py-3.5 font-mono text-sm font-bold uppercase tracking-wider text-white transition-all hover:bg-amber-500 hover:text-slate-900 sm:w-auto"
               >
-                Konsultasi Sekarang
-              </Button>
+                Mulai Konsultasi
+                <ArrowRight size={16} />
+              </a>
             </div>
           </div>
 
-          <div className="grid gap-5 sm:grid-cols-2">
-            {whyChooseUs.map((item, index) => {
-              const Icon = icons[index];
+          {/* --- KOLOM KANAN: Daftar SOP / Keunggulan --- */}
+          <div className="lg:col-span-7 lg:pl-10">
+            <div className="flex flex-col border-l border-slate-200 pl-6 md:pl-10">
+              {whyChooseUs.map((item, index) => {
+                // Menghasilkan nomor format 01, 02, dst.
+                const number = String(index + 1).padStart(2, "0");
 
-              return (
-                <article
-                  key={item.title}
-                  className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md"
-                >
-                  <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-orange-100 text-orange-600">
-                    <Icon size={24} />
-                  </div>
+                return (
+                  <article
+                    key={item.title}
+                    // Animasi hover ringan untuk memunculkan panah
+                    className="group relative border-b border-slate-200 py-10 first:pt-0 last:border-b-0 last:pb-0"
+                  >
+                    {/* Node/Titik pada garis vertikal sebelah kiri */}
+                    <div className="absolute -left-6 top-10 flex h-3 w-3 -translate-x-1/2 items-center justify-center rounded-full bg-slate-200 transition-colors group-hover:bg-amber-500 md:-left-10 md:top-12">
+                      <div className="h-1.5 w-1.5 rounded-full bg-white opacity-0 transition-opacity group-hover:opacity-100"></div>
+                    </div>
 
-                  <h3 className="text-lg font-bold text-slate-900">
-                    {item.title}
-                  </h3>
+                    <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:gap-6">
+                      {/* Nomor Besar ala Blueprint */}
+                      <span className="font-mono text-4xl font-black text-slate-200 transition-colors group-hover:text-amber-500 md:text-5xl">
+                        {number}
+                      </span>
 
-                  <p className="mt-3 text-sm leading-6 text-slate-600">
-                    {item.description}
-                  </p>
-                </article>
-              );
-            })}
+                      <div className="flex-1">
+                        <h3 className="font-heading text-xl font-bold text-slate-900 md:text-2xl">
+                          {item.title}
+                        </h3>
+                        <p className="mt-3 text-base leading-relaxed text-slate-600">
+                          {item.description}
+                        </p>
+
+                        {/* Fake "Check" untuk memperkuat kesan B2B */}
+                        <div className="mt-4 flex items-center gap-2 opacity-0 transition-opacity group-hover:opacity-100">
+                          <CheckCircle size={14} className="text-amber-600" />
+                          <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-slate-400">
+                            Verified Standard
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
           </div>
+
         </div>
       </Container>
     </section>

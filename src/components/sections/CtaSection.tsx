@@ -1,82 +1,107 @@
+// src/components/sections/CtaSection.tsx
 import Container from "@/components/ui/Container";
 import Button from "@/components/ui/Button";
 import { company } from "@/data/company";
-import { ArrowRight, MessageCircle, Shirt, Sparkles } from "lucide-react";
+import { ClipboardList, Hammer, PhoneCall } from "lucide-react";
 
 export default function CtaSection() {
   const whatsappUrl = `https://wa.me/${company.whatsapp}`;
 
   return (
-    <section id="kontak" className="bg-white py-16 md:py-24">
+    // PENGAMAN 1: overflow-hidden agar tidak ada elemen yang bocor ke samping layar
+    <section id="kontak" className="overflow-hidden bg-slate-50 py-16 mb-10 md:py-24">
       <Container>
-        <div className="relative overflow-hidden rounded-4xl bg-slate-950 px-6 py-12 text-white shadow-xl md:px-10 md:py-16 lg:px-16">
-          <div className="absolute -right-24 -top-24 h-64 w-64 rounded-full bg-orange-500/20 blur-3xl" />
-          <div className="absolute -bottom-24 -left-24 h-64 w-64 rounded-full bg-green-500/20 blur-3xl" />
 
-          <div className="relative grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
-            <div>
-              <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/10 px-4 py-2 text-sm font-semibold text-orange-200">
-                <Sparkles size={16} />
-                Konsultasi Produksi Konveksi
+        {/* Pembungkus Utama bergaya Papan Kerja */}
+        <div className="relative mx-auto w-full max-w-5xl border-4 border-slate-900 bg-white">
+
+          {/* Header "Pita Kuning" (Industrial Warning Tape) */}
+          <div className="flex items-center gap-2 border-b-4 border-slate-900 bg-amber-400 px-4 py-3 sm:px-6">
+            <Hammer size={18} className="text-slate-900" />
+            <span className="font-mono text-xs font-black uppercase tracking-widest text-slate-900 sm:text-sm">
+              Work Order / Pesanan Produksi
+            </span>
+          </div>
+
+          <div className="grid lg:grid-cols-[1.2fr_0.8fr]">
+
+            {/* --- KOLOM KIRI: Informasi & CTA --- */}
+            {/* PENGAMAN 2: Menggunakan p-6 di mobile agar konten punya ruang bernapas */}
+            <div className="flex flex-col justify-center bg-slate-900 p-6 text-white sm:p-10 lg:p-14">
+
+              {/* Indikator Status "Mesin Nyala" */}
+              <div className="mb-6 inline-flex items-center gap-3">
+                <span className="relative flex h-3 w-3">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-75"></span>
+                  <span className="relative inline-flex h-3 w-3 rounded-full bg-green-500"></span>
+                </span>
+                <p className="font-mono text-xs font-bold uppercase tracking-widest text-slate-300">
+                  Line Produksi Tersedia
+                </p>
               </div>
 
-              <h2 className="text-3xl font-bold tracking-tight md:text-5xl">
-                Siap Produksi Seragam, Kaos, Jersey, atau Apparel Custom?
+              {/* PENGAMAN 3: text-3xl untuk mobile, membesar di lg. Ditambah break-words */}
+              <h2 className="font-heading text-3xl font-black uppercase leading-tight break-words sm:text-4xl lg:text-5xl">
+                Siap Eksekusi <br />
+                <span className="text-amber-400">Desain Anda.</span>
               </h2>
 
-              <p className="mt-5 max-w-2xl text-base leading-7 text-slate-300 md:text-lg">
-                Konsultasikan kebutuhan produksi Anda sekarang. Kami bantu dari
-                pemilihan bahan, penyesuaian desain, estimasi pengerjaan, hingga
-                proses produksi.
+              <p className="mt-5 text-sm leading-relaxed text-slate-400 sm:text-base">
+                Konsultasikan spesifikasi teknis, jenis bahan, jumlah pesanan, dan *deadline*. Tim kami akan merancang *timeline* produksi yang presisi untuk Anda.
               </p>
 
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              {/* Tombol yang otomatis berbaris di laptop, menumpuk di HP */}
+              <div className="mt-10 flex flex-col gap-4 sm:flex-row">
                 <Button
                   href={whatsappUrl}
                   variant="whatsapp"
-                  className="gap-2"
+                  className="flex h-12 w-full items-center justify-center gap-2 rounded-none bg-green-500 px-6 font-mono text-sm font-bold uppercase tracking-wider text-slate-900 transition-all hover:bg-green-400 sm:w-auto"
                 >
-                  Chat WhatsApp Sekarang
-                  <ArrowRight size={18} />
+                  <PhoneCall size={16} />
+                  Hubungi WA
                 </Button>
 
-                <Button href="#portofolio" variant="secondary">
-                  Lihat Portofolio
-                </Button>
+                <a
+                  href="#portofolio"
+                  className="flex h-12 w-full items-center justify-center border-2 border-slate-700 bg-transparent px-6 font-mono text-sm font-bold uppercase tracking-wider text-white transition-colors hover:bg-slate-800 sm:w-auto"
+                >
+                  Lihat Katalog
+                </a>
               </div>
             </div>
 
-            <div className="rounded-3xl border border-white/10 bg-white/10 p-6 backdrop-blur md:p-8">
-              <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-orange-500 text-white">
-                <Shirt size={28} />
+            {/* --- KOLOM KANAN: Checklist Teknis --- */}
+            <div className="border-t-4 border-slate-900 bg-slate-100 p-6 sm:p-10 lg:border-l-4 lg:border-t-0 lg:p-12">
+              <div className="mb-8 flex items-center gap-4">
+                <div className="flex h-12 w-12 items-center justify-center border-2 border-slate-900 bg-amber-400 text-slate-900">
+                  <ClipboardList size={24} strokeWidth={2} />
+                </div>
+                <h3 className="font-heading text-xl font-black uppercase text-slate-900 sm:text-2xl">
+                  Persiapan Data
+                </h3>
               </div>
 
-              <h3 className="mt-6 text-2xl font-bold">
-                Informasi yang bisa Anda siapkan
-              </h3>
-
-              <ul className="mt-5 space-y-4 text-sm leading-6 text-slate-300 md:text-base">
-                <li className="flex gap-3">
-                  <MessageCircle className="mt-1 shrink-0 text-green-400" size={18} />
-                  Jenis produk yang ingin dibuat.
+              {/* Teks menggunakan font-mono untuk meniru gaya ketikan komputer pabrik */}
+              <ul className="space-y-4 font-mono text-xs font-bold uppercase tracking-wide text-slate-700 sm:text-sm">
+                <li className="flex items-start gap-3 border-b-2 border-slate-200 pb-4">
+                  <span className="mt-0.5 text-amber-500">{"[✓]"}</span>
+                  <span>Tentukan Jenis Apparel</span>
                 </li>
-
-                <li className="flex gap-3">
-                  <MessageCircle className="mt-1 shrink-0 text-green-400" size={18} />
-                  Jumlah pesanan dan ukuran.
+                <li className="flex items-start gap-3 border-b-2 border-slate-200 pb-4">
+                  <span className="mt-0.5 text-amber-500">{"[✓]"}</span>
+                  <span>Siapkan Kuantitas & Ukuran</span>
                 </li>
-
-                <li className="flex gap-3">
-                  <MessageCircle className="mt-1 shrink-0 text-green-400" size={18} />
-                  Desain, logo, atau referensi produk.
+                <li className="flex items-start gap-3 border-b-2 border-slate-200 pb-4">
+                  <span className="mt-0.5 text-amber-500">{"[✓]"}</span>
+                  <span>Referensi Desain / Logo</span>
                 </li>
-
-                <li className="flex gap-3">
-                  <MessageCircle className="mt-1 shrink-0 text-green-400" size={18} />
-                  Target waktu produksi atau deadline.
+                <li className="flex items-start gap-3">
+                  <span className="mt-0.5 text-amber-500">{"[✓]"}</span>
+                  <span>Tetapkan Tenggat Waktu</span>
                 </li>
               </ul>
             </div>
+
           </div>
         </div>
       </Container>
